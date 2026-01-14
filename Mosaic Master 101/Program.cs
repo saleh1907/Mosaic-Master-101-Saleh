@@ -1,5 +1,7 @@
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Mosaic_Master_101.Context;
+using Mosaic_Master_101.Models;
 
 namespace Mosaic_Master_101
 {
@@ -15,6 +17,12 @@ namespace Mosaic_Master_101
             {
                 options.UseSqlServer(builder.Configuration.GetConnectionString("Default"));
             });
+
+
+            builder.Services.AddIdentity<AppUser, IdentityRole>(options =>
+            {
+
+            }).AddEntityFrameworkStores<AppDbContext>().AddDefaultTokenProviders();
 
             var app = builder.Build();
 

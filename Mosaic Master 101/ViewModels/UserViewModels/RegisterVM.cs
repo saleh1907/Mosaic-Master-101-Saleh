@@ -1,0 +1,33 @@
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace Mosaic_Master_101.ViewModels.UserViewModels;
+
+public class RegisterVM
+{
+    [Required,MaxLength(256),MinLength(3)]
+    public string Username { get; set; }=string.Empty;
+    [Required,EmailAddress]
+    public string Email { get; set; }=string.Empty;
+    [Required, MaxLength(256), MinLength(3)]
+
+    public string FullName { get; set; }=string.Empty;
+    [Required,MaxLength(256),MinLength(6),DataType(DataType.Password),]
+    public string Password { get; set; }=string.Empty;
+    [Required, MaxLength(256), MinLength(6), DataType(DataType.Password), Compare(nameof(Password))]
+
+    public string ConfirmPassword { get; set; }=string.Empty;
+   
+
+}
+
+public class LoginVM
+{
+   
+    [Required,EmailAddress]
+    public string Email { get; set; }=string.Empty;
+  
+    [Required,MaxLength(256),MinLength(6),DataType(DataType.Password),]
+    public string Password { get; set; }=string.Empty;
+    
+
+}
