@@ -28,6 +28,7 @@ public class EmployeeController : Controller
     {
         var Employee = await _context.Employees.Select(x=>new EmployeeGetVM
         {
+            Id=x.Id,
             Name=x.Name,
             Description=x.Description,
             ImagePath=x.ImagePath,
@@ -103,6 +104,24 @@ public class EmployeeController : Controller
         await _context.SaveChangesAsync();
 
         return RedirectToAction("Index");
+
+    }
+    
+
+         public async Task<IActionResult> Delete(int id)
+    {
+        var employee = await _context.Employees.FindAsync(id);
+
+        if (employee is null)
+            return NotFound();
+        _context.Employees.Remove(employee);
+        await _context.SaveChangesAsync();
+
+        string deleteImagePath = Path.Combine(_foldePath, employee.ImagePath);
+
+        if (System.IO.File.Exists(deleteImagePath))
+            System.IO.File.Delete(deleteImagePath);
+        return RedirectToAction(nameof(Index));
 
     }
 }
